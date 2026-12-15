@@ -1,0 +1,30 @@
+version: "3.8"
+services:
+  app:
+    image: ${APP_IMAGE}
+    deploy:
+      replicas: 3
+      update_config:
+        parallelism: 1
+        delay: 5s
+        order: start-first
+        monitor: 20s
+        failure_action: rollback
+      rollback_config:
+        parallelism: 1
+        delay: 5s
+        order: start-first
+        failure_action: pause
+  proxy:
+    image: nginx:stable-alpine
+    ports:
+      - "8080:80"
+    configs:
+      - source: nginx_config
+        target: /etc/nginx/nginx.conf
+    deploy:
+      replicas: 1
+configs:
+  nginx_config:
+    file: ./nginx.conf
+

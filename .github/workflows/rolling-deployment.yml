@@ -1,0 +1,35 @@
+name: Rolling deployment example
+on:
+  push:
+    paths:
+      - 'deliverables/week-07-deployment/projects/rolling-deployment/**'
+      - '.github/workflows/rolling-deployment.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: rolling-report-example
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: deliverables/week-07-deployment/projects/rolling-deployment
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+  deploy:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: [self-hosted, linux, swarm-manager]
+    defaults:
+      run:
+        working-directory: deliverables/week-07-deployment/projects/rolling-deployment
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh scripts/deploy.sh "$GITHUB_SHA"
+
