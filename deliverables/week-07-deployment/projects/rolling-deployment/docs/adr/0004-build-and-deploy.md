@@ -10,7 +10,7 @@ The example needs repeatable tests, image building and deployment. A disposable 
 
 ## Decision
 
-Run tests on relevant changes. A manual workflow dispatch runs the deployment script on a dedicated self-hosted Linux runner with access to the single-node manager. The script tests, builds a versioned image, deploys the stack and checks the version through the proxy.
+Run tests on relevant changes. A manual workflow dispatch runs tests by default. When the deploy input is enabled, the workflow runs the deployment script on a dedicated self-hosted Linux runner with access to the single-node manager. The script tests, builds a versioned image, deploys the stack and checks the version through the proxy.
 
 ## Alternatives
 

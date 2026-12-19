@@ -68,7 +68,7 @@ Verify the version, response behavior and replica count after rollback. The next
 
 ## Pipeline
 
-The repository workflow runs tests for changes to this example. A manual workflow dispatch also runs deployment on a self-hosted Linux runner labeled `swarm-manager`. That runner must have Node, npm, Docker, a POSIX shell, and access to the disposable single-node manager. The runner's Docker engine must be the one serving port 8080.
+The repository workflow runs tests for changes to this example. A manual workflow dispatch runs tests by default. Select the deploy input to also run deployment on a self-hosted Linux runner labeled `swarm-manager`. That runner must have Node, npm, Docker, a POSIX shell, and access to the disposable single-node manager. The runner's Docker engine must be the one serving port 8080.
 
 The example uses local image tags and intentionally rejects multi-node clusters. A multi-node design needs an image distribution strategy and a release process that preserves immutable artifact references. The workflow has not been run against a live runner here.
 

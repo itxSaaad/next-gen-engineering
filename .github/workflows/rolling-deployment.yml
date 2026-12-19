@@ -10,6 +10,12 @@ on:
       - 'deliverables/week-07-deployment/projects/rolling-deployment/**'
       - '.github/workflows/rolling-deployment.yml'
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy to the disposable Swarm manager after tests pass
+        type: boolean
+        required: true
+        default: false
 
 concurrency:
   group: rolling-report-example
@@ -28,7 +34,7 @@ jobs:
           node-version: '22'
       - run: npm test
   deploy:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy == true
     needs: test
     runs-on: [self-hosted, linux, swarm-manager]
     defaults:
