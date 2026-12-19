@@ -1,4 +1,9 @@
 name: Rolling deployment example
+
+# Checkout initializes a local Git repository before fetching this SHA-256 repo.
+env:
+  GIT_DEFAULT_HASH: sha256
+
 on:
   push:
     paths:
